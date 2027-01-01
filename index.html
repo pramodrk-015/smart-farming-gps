@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Farming — GPS-Based Field Location &amp; Tractor Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            farm: {
+              50: '#f2f9f1', 100: '#e1f2df', 200: '#c3e5c0', 300: '#94d090',
+              400: '#5eb358', 500: '#399635', 600: '#277a24', 700: '#1f601d',
+              800: '#1c4d1b', 900: '#163f16', 950: '#0d260d',
+            },
+            earth: {
+              50: '#fbf8f1', 100: '#f4ecd8', 200: '#e7d5ad', 300: '#d7ba7d',
+              400: '#c79b52', 500: '#b58134', 600: '#996628', 700: '#7b4f23',
+              800: '#654022',
+            },
+          },
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: #f4f8f2; color: #152517; }
+    .leaflet-container { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; z-index: 1; }
+    .gps-pulse-marker {
+      width: 18px; height: 18px; background: #2563eb; border: 3px solid #fff;
+      border-radius: 9999px; box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.28);
+      animation: gpsPulse 1.8s infinite;
+    }
+    @keyframes gpsPulse {
+      0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.5); }
+      70% { box-shadow: 0 0 0 18px rgba(37, 99, 235, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+    }
+    .btn-farm { background: #277a24; color: #fff; font-weight: 700; border-radius: 0.75rem; padding: 0.65rem 1.2rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; transition: all .18s ease; }
+    .btn-farm:hover { background: #1f601d; }
+    .btn-earth { background: #996628; color: #fff; font-weight: 700; border-radius: 0.75rem; padding: 0.65rem 1.2rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; transition: all .18s ease; }
+    .btn-earth:hover { background: #7b4f23; }
+    .btn-outline { background: #fff; color: #1f601d; border: 2px solid #277a24; font-weight: 700; border-radius: 0.75rem; padding: 0.55rem 1.05rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; transition: all .18s ease; }
+    .btn-outline:hover { background: #f2f9f1; }
+    .input-farm { width: 100%; border: 1px solid #cbd5e1; border-radius: 0.75rem; padding: 0.68rem 0.9rem; font-size: 0.875rem; font-weight: 500; background: #fff; outline: none; transition: all .15s; }
+    .input-farm:focus { border-color: #277a24; box-shadow: 0 0 0 3px #c3e5c0; }
+    .card-farm { background: #fff; border: 1px solid rgba(195,229,192,0.85); border-radius: 1rem; box-shadow: 0 2px 10px rgba(22,63,22,0.05); }
+    .toast-box { position: fixed; top: 18px; right: 18px; z-index: 9999; display: flex; flex-direction: column; gap: 8px; }
+    .toast { min-width: 260px; max-width: 390px; border-radius: 12px; padding: 12px 16px; color: #fff; font-weight: 700; font-size: 13px; box-shadow: 0 10px 26px rgba(0,0,0,0.2); }
+  </style>
+</head>
+<body>
+  <div id="toastBox" class="toast-box"></div>
+  <div id="appRoot"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="live/geo.js"></script>
+  <script src="live/data.js"></script>
+  <script src="live/app.js"></script>
+</body>
+</html>

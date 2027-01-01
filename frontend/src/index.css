@@ -1,0 +1,59 @@
+@import 'leaflet/dist/leaflet.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    background-color: #f4f8f2;
+    color: #152517;
+  }
+}
+
+@layer components {
+  .btn-farm {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-farm-600 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-farm-700 active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+  .btn-farm-lg {
+    @apply inline-flex items-center justify-center gap-2.5 rounded-2xl bg-farm-600 px-6 py-4 text-base font-extrabold text-white shadow-lg shadow-farm-600/25 transition hover:bg-farm-700 active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+  .btn-earth {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-earth-600 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-earth-700 active:scale-[0.99] disabled:opacity-60;
+  }
+  .btn-outline-farm {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border-2 border-farm-600 bg-white px-4 py-2.5 text-sm font-bold text-farm-700 transition hover:bg-farm-50 active:scale-[0.99];
+  }
+  .card-farm {
+    @apply rounded-2xl border border-farm-200/80 bg-white shadow-sm;
+  }
+  .input-farm {
+    @apply w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-medium text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-farm-600 focus:ring-2 focus:ring-farm-200;
+  }
+  .label-farm {
+    @apply mb-1.5 block text-sm font-bold text-slate-700;
+  }
+}
+
+/* Custom pulsing GPS dot marker */
+.gps-pulse-marker {
+  width: 18px;
+  height: 18px;
+  background: #2563eb;
+  border: 3px solid #ffffff;
+  border-radius: 9999px;
+  box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.25);
+  animation: gpsPulse 1.8s infinite;
+}
+
+@keyframes gpsPulse {
+  0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.45); }
+  70% { box-shadow: 0 0 0 18px rgba(37, 99, 235, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+}
+
+.leaflet-container {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  z-index: 1;
+}
